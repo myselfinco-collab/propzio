@@ -43,7 +43,7 @@ pages.home = async (current) => {
     <div class="head"><h2>${rows.length} properties</h2>
       <select id="sort" aria-label="Sort">${options([['new', 'Newest first'], ['low', 'Price: low to high'], ['high', 'Price: high to low']], filters.sort || 'new')}</select></div>
     ${rows.map((p) => card(p)).join('') || '<p class="muted">No properties found.</p>'}
-    <div class="promo"><b>Selling or renting out?</b><span>List your property on PROPZIO for free.</span><a class="btn" href="#post">Post property FREE</a></div>`;
+    <div class="promo"><b>Selling or renting out?</b><span>List your property on PROPIZO for free.</span><a class="btn" href="#post">Post property FREE</a></div>`;
   onClick('[data-p]', async (b) => { Object.assign(filters, { purpose: b.dataset.p, type: b.dataset.t, max: '', q: '' }); await render(); });
   document.getElementById('sort').addEventListener('change', (e) => { filters.sort = e.target.value; render(); });
   onSubmit(document.getElementById('f'), async (v) => {

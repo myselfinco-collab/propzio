@@ -1,5 +1,6 @@
-# PROPZIO master version
+# PROPIZO master version
 Har nayi zip mein ye sab hona chahiye:
+- Phone par install (PWA: manifest, icons, sw.js)
 - Login, account (phone OTP: code hai, band hai)
 - Property post (5 photos), edit (dobara approval)
 - Portal design home: Buy/Rent/Commercial/Plots, filters, sorting

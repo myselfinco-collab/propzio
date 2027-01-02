@@ -144,7 +144,7 @@ pages.enquiries = async (current) => {
       ...rows.map((e) => [when(e), e.name, e.phone, e.message, e.properties?.title, e.properties?.locality, e.properties?.city, ownerPhone(e), e.status])];
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.map((l) => l.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv' }));
-    a.download = 'propzio-enquiries.csv';
+    a.download = 'propizo-enquiries.csv';
     a.click();
   });
 };
