@@ -22,3 +22,32 @@ button:disabled{opacity:.6}
 .price{font-size:20px;font-weight:800;color:#0a7a52}
 .muted{color:#4a5a70;font-size:13px}
 #msg{margin:0;padding:10px 16px;background:#fff1c9;font-weight:700}
+
+.map{height:240px;border-radius:12px;z-index:0}.map.big{height:calc(100dvh - 300px);min-height:300px}
+
+body{background:#eef2f6}
+header{position:sticky;top:0;z-index:1000;gap:12px}
+header a:first-child{margin-right:auto}
+header .postfree{background:#fff;color:#0b2545;font-weight:800;font-size:12px;padding:6px 10px;border-radius:6px}
+nav{z-index:1000}
+.hero{margin:-16px -16px 0;padding:16px;background:#0b2545;color:#fff;display:grid;gap:12px}
+.hero label{color:#fff}
+.hero .tabs{display:flex;gap:4px}
+.hero .tabs button{flex:1;background:transparent;border-radius:0;border-bottom:3px solid transparent;padding:6px}
+.hero .tabs button.on{border-color:#5ee3a8;color:#5ee3a8}
+.searchbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:#fff;border-radius:10px}
+.searchbar select,.searchbar input{border:0;background:transparent}
+.searchbar select{border-right:1px solid #dce5e2;border-radius:0}
+.tiles{display:flex;gap:8px;overflow-x:auto}
+.tiles button{flex:0 0 auto;background:#fff;color:#0b2545;border:1px solid #dce5e2}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}.head h2{margin:0}.head select{width:auto}
+.card.listing{padding:0;overflow:hidden;gap:0}
+.listing .photo{position:relative;height:180px;background:#d8e2ea;display:grid;place-items:center;color:#4a5a70}
+.listing .photo img{width:100%;height:100%;border-radius:0}
+.listing .photo em{position:absolute;left:10px;top:10px;background:#0a7a52;color:#fff;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+.listing .body{padding:12px;display:grid;gap:8px;min-width:0}
+.listing .title{color:#0b2545;font-weight:800;font-size:16px;text-decoration:none}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f4f7f6;border-radius:8px;padding:8px;gap:6px}
+.facts b{display:block;font-size:14px}.facts small{color:#4a5a70;font-size:11px}
+.promo{background:#fff;border:2px dashed #0a7a52;border-radius:12px;padding:14px;display:grid;gap:8px;text-align:center}
+.hero input,.hero select,.hero option{color:#0b2545}
