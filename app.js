@@ -205,7 +205,7 @@ async function render() {
   const current = () => mine === renderId;
   let [name, id] = location.hash.slice(1).split('/');
   if (!pages[name]) name = 'home';
-  if (!user && ['post', 'saved', 'mine', 'admin'].includes(name)) name = 'login';
+  if (!user && ['post', 'saved', 'mine', 'admin', 'upload', 'profile', 'enquiries', 'reelcheck'].includes(name)) name = 'login';
   try { await pages[name](current, id); }
   catch (err) { if (current()) say(err.message); }
 }

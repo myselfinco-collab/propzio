@@ -22,3 +22,28 @@ button:disabled{opacity:.6}
 .price{font-size:20px;font-weight:800;color:#0a7a52}
 .muted{color:#4a5a70;font-size:13px}
 #msg{margin:0;padding:10px 16px;background:#fff1c9;font-weight:700}
+
+nav a{display:grid;justify-items:center;gap:2px;font-size:11px;padding:4px 8px}
+nav a[hidden]{display:none}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.stories{display:flex;gap:12px;overflow-x:auto}
+.stories a{display:grid;justify-items:center;gap:4px;font-size:11px;color:inherit;text-decoration:none;max-width:72px;white-space:nowrap;overflow:hidden}
+.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:#0b2545;color:#fff;font-weight:800;font-size:20px;vertical-align:middle}
+.avatar.add{background:#0a7a52}
+.ring{display:grid;padding:2px;border:3px solid #0a7a52;border-radius:50%}
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.who a{color:inherit;text-decoration:none}
+.story{width:100%;max-height:65vh;object-fit:contain;background:#000;border-radius:12px}
+.tabs{display:flex;gap:18px}.tabs a{color:#4a5a70;font-weight:700;text-decoration:none}.tabs a.on{color:#0b2545;border-bottom:3px solid #0a7a52}
+.feed{height:calc(100dvh - 190px);overflow-y:auto;scroll-snap-type:y mandatory;border-radius:14px}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;color:#fff}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .info{position:absolute;left:0;right:0;bottom:0;padding:40px 12px 12px;display:grid;gap:6px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.reel .who a{color:#fff}.reel .avatar{width:36px;height:36px;font-size:15px}
+.reel .follow{background:transparent;border:1px solid #fff;min-height:32px;padding:2px 12px}
+.side{position:absolute;right:8px;top:30%;display:grid;gap:12px;z-index:1}
+.side button{background:rgba(0,0,0,.45);width:56px;min-height:56px;padding:4px;font-size:22px;line-height:1.1}
+.side small{display:block;font-size:10px}.side .on{color:#ff4d6d}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:8px}
+.card video{width:100%;max-height:360px;background:#000}
+#adminLink{display:none}
+.card a:not(.btn){color:#0b2545}

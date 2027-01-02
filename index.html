@@ -4,21 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROPZIO</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2545">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <header><a href="#home">PROP<b>ZIO</b></a><a id="account" href="#login">Login</a></header>
 <p id="msg" role="status" hidden></p>
 <main id="view"></main>
 <nav>
-  <a href="#home">Search</a>
-  <a href="#post">Post</a>
-  <a href="#saved">Saved</a>
-  <a href="#mine">My Listings</a>
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+  <a href="#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M8 4l3 5M14 4l3 5M10 12l5 3-5 3z"/></svg>Reels</a>
+  <a href="#post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Post</a>
+  <a href="#saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</a>
+  <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0"/></svg>Profile</a>
   <a href="#admin" id="adminLink" hidden>Admin</a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
+<script src="social.js?v=2"></script>
 </body>
 </html>
