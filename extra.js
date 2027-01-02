@@ -67,6 +67,7 @@ pages.edit = async (current, id) => {
       <button type="submit">Save changes</button>
     </form>`;
   const form = document.getElementById('f');
+  extraFields(form, p);
   locationPicker(form, p);
   onSubmit(form, async (v) => {
     const files = [...document.getElementById('files').files];
@@ -76,13 +77,14 @@ pages.edit = async (current, id) => {
       photos = [];
       for (const file of files) {
         const path = `${user.id}/${crypto.randomUUID()}`;
-        check(await db.storage.from('photos').upload(path, file, { contentType: file.type }));
+        check(await db.storage.from('photos').upload(path, ...await (async (b) => [b, { contentType: b.type }])(await shrink(file))));
         photos.push(path);
       }
     }
     check(await db.rpc('edit_property', { p_id: p.id, p_title: v.title, p_description: v.description, p_city: v.city, p_locality: v.locality,
       p_purpose: v.purpose, p_type: v.type, p_price: Number(v.price), p_area: Number(v.area), p_phone: v.phone,
       p_lat: v.lat ? Number(v.lat) : null, p_lng: v.lng ? Number(v.lng) : null, p_photos: photos }));
+    check(await db.rpc('set_property_extra', { p_id: p.id, p_bhk: v.bhk ? Number(v.bhk) : null, p_pin: v.pin || null }));
     location.hash = '#mine';
     say('Saved. Waiting for admin approval.');
   });

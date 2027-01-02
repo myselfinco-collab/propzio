@@ -106,10 +106,10 @@ const pages = {
       const photos = [];
       for (const file of files) {
         const path = `${user.id}/${crypto.randomUUID()}`;
-        check(await db.storage.from('photos').upload(path, file, { contentType: file.type }));
+        check(await db.storage.from('photos').upload(path, ...await (async (b) => [b, { contentType: b.type }])(await shrink(file))));
         photos.push(path);
       }
-      const row = check(await db.from('properties').insert({ ...v, price: Number(v.price), area: Number(v.area), lat: v.lat ? Number(v.lat) : null, lng: v.lng ? Number(v.lng) : null, photos }).select('id').single());
+      const row = check(await db.from('properties').insert({ ...v, price: Number(v.price), area: Number(v.area), lat: v.lat ? Number(v.lat) : null, lng: v.lng ? Number(v.lng) : null, bhk: v.bhk ? Number(v.bhk) : null, pin: v.pin || null, photos }).select('id').single());
       check(await db.from('contacts').insert({ property_id: row.id, phone }));
       location.hash = '#mine';
       say('Listing submitted. It goes live after admin approval.');
@@ -205,7 +205,7 @@ async function render() {
   const current = () => mine === renderId;
   let [name, id] = location.hash.slice(1).split('/');
   if (!pages[name]) name = 'home';
-  if (!user && ['post', 'saved', 'mine', 'admin', 'upload', 'profile', 'enquiries', 'edit'].includes(name)) name = 'login';
+  if (!user && ['post', 'saved', 'mine', 'admin', 'upload', 'profile', 'enquiries', 'edit', 'chats', 'chat', 'account', 'users', 'myenquiries', 'newpassword'].includes(name)) name = 'login';
   try { await pages[name](current, id); }
   catch (err) { if (current()) say(err.message); }
 }
