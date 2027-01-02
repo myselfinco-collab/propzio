@@ -71,7 +71,8 @@ pages.edit = async (current, id) => {
   locationPicker(form, p);
   onSubmit(form, async (v) => {
     const files = [...document.getElementById('files').files];
-    if (files.length > 5) throw new Error('No more than 5 photos.');
+    const allowed = check(await db.rpc('my_plan'))?.photos ?? 5;
+    if (files.length > allowed) throw new Error(`Your plan allows ${allowed} photos.`);
     let photos = null;
     if (files.length) {
       photos = [];

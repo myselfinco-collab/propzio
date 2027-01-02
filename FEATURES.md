@@ -8,6 +8,7 @@ Har nayi zip mein ye sab hona chahiye:
 - My Listings, sold/rented
 - Admin: approve/reject, block, reports, audit log, all enquiries + CSV
 - v4: Menu, chat, block/report, password reset, account delete, policy drafts, desktop layout, BHK/PIN/ID search, compare, recently viewed, similar, views, admin dashboard + users
-SQL v4.sql ek baar Run karna hai.
+- v5: plans 49/99/149 (3 mahine free), Verified badge, nearby, notifications
+SQL v4.sql aur v5.sql ek-ek baar Run karne hain.
 Nahi hai: Reels, Stories, Follow (alag se maangne par)
 SQL: schema.sql pehle hi chal chuka hai, dobara Run nahi karna. v3.sql ek baar Run karna hai.

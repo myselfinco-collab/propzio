@@ -72,3 +72,4 @@ header a.brand{margin-right:auto;font-size:22px;font-weight:800}
   .hero{margin:-16px -16px 0}
   nav{justify-content:center;gap:48px}
 }
+.tag{display:inline-block;background:#0a7a52;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 8px;margin-right:6px}.tag.gold{background:#8a5a00}.list{display:grid;gap:12px}ul{margin:0;padding-left:18px}

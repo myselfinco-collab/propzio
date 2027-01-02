@@ -171,7 +171,7 @@ const DOCS = {
     ['Your duty', 'Post only true information about properties you are allowed to offer. Follow all applicable laws, including RERA where it applies.'],
     ['Check before paying', 'A live listing is not a legal verification. Verify ownership and documents yourself.'],
     ['Removal', 'We may remove listings or block accounts that are false or abusive.']]],
-  refund: ['Refund Policy', [['Current plans', 'Listing on PROPIZO is free today, so no payment is collected and no refund applies. This policy will be updated before any paid plan starts.']]],
+  refund: ['Refund Policy', [['Plans', 'Everything is free for the first 3 months. After that plans cost ₹49, ₹99 or ₹149 per month. [Write your refund rule for paid plans here before taking any payment.]']]],
   guidelines: ['Listing Guidelines', [['Allowed', 'Real, available properties with correct price, area, locality and your own photos.'],
     ['Not allowed', 'Duplicate or fake listings, misleading prices, other people\'s photos, abusive text, or asking for advance money before a visit.']]]
 };
@@ -184,14 +184,13 @@ Object.entries(DOCS).forEach(([name, [title, parts]]) => {
 pages.menu = async (current) => {
   const unread = user ? check(await db.from('messages').select('id').eq('recipient', user.id).eq('read', false)).length : 0;
   if (!current()) return;
+  const alerts = user ? (await db.from('notifications').select('id').eq('user_id', user.id).eq('read', false)).data?.length || 0 : 0;
+  if (!current()) return;
   const sections = [
-    ['Search', [['Search & filters', 'home'], ['Map', 'map'], ['Compare', 'compare'], ['Recently viewed', 'recent'], ['Saved search'], ['Price alerts'], ['Nearby properties']]],
-    ['Chat & calls', [[`Chats${unread ? ` (${unread} new)` : ''}`, 'chats'], ['Photos in chat'], ['Voice & video call']]],
-    ['Buyer', [['Saved properties', 'saved'], ['My enquiries', 'myenquiries'], ['Visit booking'], ['Notifications']]],
-    ['Owner / Broker', [['My listings', 'mine'], ['Post property', 'post'], ['Lead follow-ups']]],
-    ['Builder', [['Company profile'], ['Projects & units'], ['Floor plans']]],
-    ['Plans', [['Free listing', 'post'], ['Premium plans'], ['Payments']]],
-    ...(isStaff() ? [['Admin', [['Approvals', 'admin'], ['Users', 'users'], ['All enquiries', 'enquiries'], ['Banners'], ['Verification']]]] : []),
+    ['Search', [['Search & filters', 'home'], ['Nearby', 'nearby'], ['Map', 'map'], ['Compare', 'compare'], ['Recently viewed', 'recent']]],
+    ['My activity', [[`Chats${unread ? ` (${unread} new)` : ''}`, 'chats'], [`Notifications${alerts ? ` (${alerts} new)` : ''}`, 'notifications'], ['Saved properties', 'saved'], ['My enquiries', 'myenquiries']]],
+    ['Sell / Rent', [['Post property', 'post'], ['My listings', 'mine'], ['Plans', 'plans']]],
+    ...(isStaff() ? [['Admin', [['Approvals', 'admin'], ['Users', 'users'], ['Plans & verification', 'manage'], ['All enquiries', 'enquiries']]]] : []),
     ['Account & legal', [['My account', 'account'], ['Privacy Policy', 'privacy'], ['Terms', 'terms'], ['Refund Policy', 'refund'], ['Listing Guidelines', 'guidelines']]]
   ];
   view.innerHTML = '<h1>Menu</h1>' + sections.map(([title, items]) => `<h2>${title}</h2><div class="menu">${items.map(([label, route]) =>

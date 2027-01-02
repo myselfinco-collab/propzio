@@ -97,12 +97,14 @@ const pages = {
         <label>Area (sq ft)<input name="area" type="number" min="1" required></label></div>
         <label>Details<textarea name="description" maxlength="2000" rows="4"></textarea></label>
         <label>Mobile number (visible to logged-in users)<input name="phone" inputmode="numeric" pattern="[6-9][0-9]{9}" required></label>
-        <label>Photos (up to 5, each under 5 MB)<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <label>Photos (as per your plan, each under 5 MB)<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
         <button type="submit">Submit for approval</button>
       </form>`;
     onSubmit(document.getElementById('f'), async ({ phone, ...v }) => {
       const files = [...document.getElementById('files').files];
-      if (files.length > 5) throw new Error('No more than 5 photos.');
+      if (files.length > 15) throw new Error('No more than 15 photos.');
+      const allowed = check(await db.rpc('my_plan'))?.photos ?? 5;
+      if (files.length > allowed) throw new Error(`Your plan allows ${allowed} photos.`);
       const photos = [];
       for (const file of files) {
         const path = `${user.id}/${crypto.randomUUID()}`;
@@ -205,7 +207,7 @@ async function render() {
   const current = () => mine === renderId;
   let [name, id] = location.hash.slice(1).split('/');
   if (!pages[name]) name = 'home';
-  if (!user && ['post', 'saved', 'mine', 'admin', 'upload', 'profile', 'enquiries', 'edit', 'chats', 'chat', 'account', 'users', 'myenquiries', 'newpassword'].includes(name)) name = 'login';
+  if (!user && ['post', 'saved', 'mine', 'admin', 'upload', 'profile', 'enquiries', 'edit', 'chats', 'chat', 'account', 'users', 'myenquiries', 'newpassword', 'notifications', 'manage'].includes(name)) name = 'login';
   try { await pages[name](current, id); }
   catch (err) { if (current()) say(err.message); }
 }

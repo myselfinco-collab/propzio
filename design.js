@@ -29,6 +29,9 @@ pages.home = async (current) => {
   const sorts = { new: ['created_at', false], low: ['price', true], high: ['price', false] };
   const [column, ascending] = sorts[filters.sort || 'new'];
   let rows = check(await query.order(column, { ascending }).limit(200));
+  await window.loadPremium?.();
+  if (filters.verified) rows = rows.filter((p) => p.verified);
+  if ((filters.sort || 'new') === 'new') rows.sort((a, b) => Number(window.premium?.has(b.owner)) - Number(window.premium?.has(a.owner)));
   const q = filters.q.trim().toLowerCase();
   if (q) rows = rows.filter((p) => (p.title + ' ' + p.locality).toLowerCase().includes(q));
   if (!current()) return;
@@ -40,11 +43,12 @@ pages.home = async (current) => {
           <input name="q" aria-label="Locality or name" placeholder="Search locality or project" value="${esc(filters.q)}"></div>
         <div class="two"><label>Type<select name="type">${options([['', 'All'], ...TYPES], filters.type)}</select></label>
           <label>Max budget (₹)<input name="max" type="number" min="1" value="${esc(filters.max)}"></label></div>
-        <details${filters.bhk || filters.pin || filters.pid || filters.area ? ' open' : ''}><summary>More filters</summary>
+        <details${filters.bhk || filters.pin || filters.pid || filters.area || filters.verified ? ' open' : ''}><summary>More filters</summary>
           <div class="two"><label>BHK<input name="bhk" type="number" min="1" value="${esc(filters.bhk)}"></label>
           <label>Min area (sq ft)<input name="area" type="number" min="1" value="${esc(filters.area)}"></label></div>
           <div class="two"><label>PIN code<input name="pin" inputmode="numeric" value="${esc(filters.pin)}"></label>
-          <label>Property ID<input name="pid" type="number" min="1" value="${esc(filters.pid)}"></label></div></details>
+          <label>Property ID<input name="pid" type="number" min="1" value="${esc(filters.pid)}"></label></div>
+          <label>Verification<select name="verified">${options([['', 'All'], ['1', 'Verified only']], filters.verified || '')}</select></label></details>
         <button type="submit">Search</button>
       </form>
     </div>
@@ -55,7 +59,7 @@ pages.home = async (current) => {
     ${rows.length > (filters.shown || 20) ? '<button class="alt" id="more">Show more</button>' : ''}
     <div class="promo"><b>Selling or renting out?</b><span>List your property on PROPIZO for free.</span><a class="btn" href="#post">Post property FREE</a></div>`;
   onClick('#more', async () => { filters.shown = (filters.shown || 20) + 20; await render(); });
-  onClick('[data-p]', async (b) => { Object.assign(filters, { purpose: b.dataset.p, type: b.dataset.t, max: '', q: '', bhk: '', pin: '', pid: '', area: '', shown: 20 }); await render(); });
+  onClick('[data-p]', async (b) => { Object.assign(filters, { purpose: b.dataset.p, type: b.dataset.t, max: '', q: '', bhk: '', pin: '', pid: '', area: '', shown: 20, verified: '' }); await render(); });
   document.getElementById('sort').addEventListener('change', (e) => { filters.sort = e.target.value; render(); });
   onSubmit(document.getElementById('f'), async (v) => {
     // Typing a different type drops the tab's purpose only when it would hide results
